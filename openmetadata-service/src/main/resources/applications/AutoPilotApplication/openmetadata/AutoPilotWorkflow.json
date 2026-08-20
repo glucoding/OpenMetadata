@@ -93,7 +93,9 @@
       "displayName": "Run Profiler Ingestion Pipeline",
       "config": {
         "pipelineType": "profiler",
-        "shouldRun": false
+        "shouldRun": true,
+        "waitForCompletion": true,
+        "timeoutSeconds": 3600
       },
       "inputNamespaceMap": {
         "relatedEntity": "global"
