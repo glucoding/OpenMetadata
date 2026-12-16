@@ -507,6 +507,18 @@ public interface CollectionDAO {
   RecognizerFeedbackDAO recognizerFeedbackDAO();
 
   @CreateSqlObject
+  MdmDecisionDAO mdmDecisionDAO();
+
+  @CreateSqlObject
+  MdmColumnResultDAO mdmColumnResultDAO();
+
+  @CreateSqlObject
+  MdmTableResultDAO mdmTableResultDAO();
+
+  @CreateSqlObject
+  MdmRulesStateDAO mdmRulesStateDAO();
+
+  @CreateSqlObject
   AIApplicationDAO aiApplicationDAO();
 
   @CreateSqlObject
@@ -11923,6 +11935,177 @@ public interface CollectionDAO {
 
     @SqlUpdate("DELETE FROM recognizer_feedback_entity WHERE id = :id")
     void delete(@BindUUID("id") UUID id);
+  }
+
+  interface MdmDecisionDAO {
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_decision_entity(json) VALUES (:json)",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_decision_entity(json) VALUES (:json :: jsonb)",
+        connectionType = POSTGRES)
+    void insert(@BindJson("json") String json);
+
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_decision_entity SET json = :json WHERE id = :id",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_decision_entity SET json = :json :: jsonb WHERE id = :id",
+        connectionType = POSTGRES)
+    void update(@BindUUID("id") UUID id, @BindJson("json") String json);
+
+    @SqlQuery("SELECT json FROM mdm_decision_entity WHERE id = :id")
+    String findById(@BindUUID("id") UUID id);
+
+    @SqlQuery("SELECT json FROM mdm_decision_entity WHERE signatureHash = :signatureHash")
+    String findBySignatureHash(@Bind("signatureHash") String signatureHash);
+
+    @SqlQuery("SELECT json FROM mdm_decision_entity WHERE id IN (<ids>)")
+    List<String> findByIds(@BindList("ids") List<String> ids);
+
+    /** {@code condition} is a trusted SQL fragment such as {@code WHERE status = :status}. */
+    @SqlQuery(
+        "SELECT json FROM mdm_decision_entity <condition> "
+            + "ORDER BY updatedAt DESC, id LIMIT :limit OFFSET :offset")
+    List<String> list(
+        @Define("condition") String condition,
+        @BindMap Map<String, ?> params,
+        @Bind("limit") int limit,
+        @Bind("offset") int offset);
+
+    @SqlQuery("SELECT count(id) FROM mdm_decision_entity <condition>")
+    int count(@Define("condition") String condition, @BindMap Map<String, ?> params);
+
+    @SqlQuery("SELECT json FROM mdm_decision_entity ORDER BY updatedAt DESC, id")
+    List<String> listAll();
+
+    @SqlQuery("SELECT json FROM mdm_decision_entity WHERE status = :status")
+    List<String> listByStatus(@Bind("status") String status);
+
+    @SqlQuery("SELECT json FROM mdm_decision_entity WHERE status = 'PENDING' AND stale = false")
+    List<String> listAllPending();
+
+    @SqlQuery("SELECT count(id) FROM mdm_decision_entity WHERE status = :status AND stale = false")
+    int countByStatus(@Bind("status") String status);
+
+    @SqlUpdate("DELETE FROM mdm_decision_entity WHERE id = :id")
+    void delete(@BindUUID("id") UUID id);
+  }
+
+  interface MdmColumnResultDAO {
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_column_result_entity(json) VALUES (:json)",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_column_result_entity(json) VALUES (:json :: jsonb)",
+        connectionType = POSTGRES)
+    void insert(@BindJson("json") String json);
+
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_column_result_entity SET json = :json WHERE id = :id",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_column_result_entity SET json = :json :: jsonb WHERE id = :id",
+        connectionType = POSTGRES)
+    void update(@BindUUID("id") UUID id, @BindJson("json") String json);
+
+    @SqlQuery("SELECT json FROM mdm_column_result_entity WHERE id = :id")
+    String findById(@BindUUID("id") UUID id);
+
+    @SqlQuery("SELECT json FROM mdm_column_result_entity WHERE columnFqnHash = :columnFqnHash")
+    String findByColumnFqnHash(@Bind("columnFqnHash") String columnFqnHash);
+
+    @SqlQuery(
+        "SELECT json FROM mdm_column_result_entity WHERE decisionId = :decisionId "
+            + "ORDER BY tableFqn, id")
+    List<String> listByDecisionId(@Bind("decisionId") String decisionId);
+
+    @SqlQuery(
+        "SELECT json FROM mdm_column_result_entity WHERE writebackStatus = :writebackStatus "
+            + "AND stale = false")
+    List<String> listByWritebackStatus(@Bind("writebackStatus") String writebackStatus);
+
+    @SqlQuery("SELECT json FROM mdm_column_result_entity WHERE serviceName = :serviceName")
+    List<String> listByService(@Bind("serviceName") String serviceName);
+
+    @SqlQuery("SELECT json FROM mdm_column_result_entity")
+    List<String> listAll();
+
+    @SqlQuery("SELECT count(id) FROM mdm_column_result_entity")
+    int count();
+
+    @SqlUpdate("DELETE FROM mdm_column_result_entity WHERE id = :id")
+    void delete(@BindUUID("id") UUID id);
+  }
+
+  interface MdmTableResultDAO {
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_table_result_entity(json) VALUES (:json)",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_table_result_entity(json) VALUES (:json :: jsonb)",
+        connectionType = POSTGRES)
+    void insert(@BindJson("json") String json);
+
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_table_result_entity SET json = :json WHERE id = :id",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_table_result_entity SET json = :json :: jsonb WHERE id = :id",
+        connectionType = POSTGRES)
+    void update(@BindUUID("id") UUID id, @BindJson("json") String json);
+
+    @SqlQuery("SELECT json FROM mdm_table_result_entity WHERE id = :id")
+    String findById(@BindUUID("id") UUID id);
+
+    @SqlQuery("SELECT json FROM mdm_table_result_entity WHERE id IN (<ids>)")
+    List<String> findByIds(@BindList("ids") List<String> ids);
+
+    @SqlQuery("SELECT json FROM mdm_table_result_entity WHERE tableFqnHash = :tableFqnHash")
+    String findByTableFqnHash(@Bind("tableFqnHash") String tableFqnHash);
+
+    /** {@code condition} is a trusted SQL fragment such as {@code WHERE prototype = :prototype}. */
+    @SqlQuery(
+        "SELECT json FROM mdm_table_result_entity <condition> "
+            + "ORDER BY referencedBy DESC, tableFqn LIMIT :limit OFFSET :offset")
+    List<String> list(
+        @Define("condition") String condition,
+        @BindMap Map<String, ?> params,
+        @Bind("limit") int limit,
+        @Bind("offset") int offset);
+
+    @SqlQuery("SELECT count(id) FROM mdm_table_result_entity <condition>")
+    int count(@Define("condition") String condition, @BindMap Map<String, ?> params);
+
+    @SqlQuery("SELECT json FROM mdm_table_result_entity")
+    List<String> listAll();
+
+    @SqlQuery("SELECT json FROM mdm_table_result_entity WHERE masterStatus = :masterStatus")
+    List<String> listByMasterStatus(@Bind("masterStatus") String masterStatus);
+
+    @SqlUpdate("DELETE FROM mdm_table_result_entity WHERE id = :id")
+    void delete(@BindUUID("id") UUID id);
+  }
+
+  interface MdmRulesStateDAO {
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_rules_state_entity(json) VALUES (:json)",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "INSERT INTO mdm_rules_state_entity(json) VALUES (:json :: jsonb)",
+        connectionType = POSTGRES)
+    void insert(@BindJson("json") String json);
+
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_rules_state_entity SET json = :json WHERE id = :id",
+        connectionType = MYSQL)
+    @ConnectionAwareSqlUpdate(
+        value = "UPDATE mdm_rules_state_entity SET json = :json :: jsonb WHERE id = :id",
+        connectionType = POSTGRES)
+    void update(@BindUUID("id") UUID id, @BindJson("json") String json);
+
+    @SqlQuery("SELECT json FROM mdm_rules_state_entity WHERE id = :id")
+    String findById(@BindUUID("id") UUID id);
   }
 
   class ExecutionTrendRow {

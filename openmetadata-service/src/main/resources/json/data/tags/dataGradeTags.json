@@ -1,0 +1,41 @@
+{
+  "createClassification": {
+    "name": "数据分级",
+    "displayName": "数据分级",
+    "description": "数据安全分级标签。分级结果由 MDM 分级引擎给出建议，经人工复核后回写，同一资产只能有一个级别。",
+    "provider": "system",
+    "mutuallyExclusive": "true"
+  },
+  "createTags": [
+    {
+      "name": "一般1",
+      "displayName": "一般1",
+      "description": "一般数据 1 级：公开或对外已披露、无敏感性的数据。"
+    },
+    {
+      "name": "一般2",
+      "displayName": "一般2",
+      "description": "一般数据 2 级：仅限内部使用、泄露影响很小的数据。"
+    },
+    {
+      "name": "一般3",
+      "displayName": "一般3",
+      "description": "一般数据 3 级：内部业务数据，泄露会造成一定影响。"
+    },
+    {
+      "name": "一般4",
+      "displayName": "一般4",
+      "description": "一般数据 4 级：包含个人联系方式等一般个人信息的数据。"
+    },
+    {
+      "name": "重要",
+      "displayName": "重要",
+      "description": "重要数据：包含敏感个人信息或关键业务信息，泄露会造成严重影响。"
+    },
+    {
+      "name": "核心",
+      "displayName": "核心",
+      "description": "核心数据：多个敏感要素组合后可直接定位到个人或关键业务主体的数据，泄露会造成特别严重影响。"
+    }
+  ]
+}

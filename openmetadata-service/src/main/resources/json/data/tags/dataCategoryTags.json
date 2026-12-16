@@ -1,0 +1,56 @@
+{
+  "createClassification": {
+    "name": "数据分类",
+    "displayName": "数据分类",
+    "description": "数据类别标签。类别来自 MDM 数据要素规则，同一资产只能有一个类别。",
+    "provider": "system",
+    "mutuallyExclusive": "true"
+  },
+  "createTags": [
+    {
+      "name": "身份鉴别信息",
+      "displayName": "身份鉴别信息",
+      "description": "用于鉴别个人身份的信息，例如身份证件号。"
+    },
+    {
+      "name": "联系方式",
+      "displayName": "联系方式",
+      "description": "手机、电话等联系方式。"
+    },
+    {
+      "name": "金融账户",
+      "displayName": "金融账户",
+      "description": "银行账号等金融账户信息。"
+    },
+    {
+      "name": "组织标识",
+      "displayName": "组织标识",
+      "description": "统一社会信用代码等组织标识信息。"
+    },
+    {
+      "name": "车辆标识",
+      "displayName": "车辆标识",
+      "description": "车牌号、车架号等车辆标识信息。"
+    },
+    {
+      "name": "位置轨迹",
+      "displayName": "位置轨迹",
+      "description": "地址、定位和行驶轨迹等位置信息。"
+    },
+    {
+      "name": "资质证照",
+      "displayName": "资质证照",
+      "description": "驾驶证、从业资格证等资质证照信息。"
+    },
+    {
+      "name": "个人身份",
+      "displayName": "个人身份",
+      "description": "姓名等个人身份信息。"
+    },
+    {
+      "name": "组织身份",
+      "displayName": "组织身份",
+      "description": "单位名称等组织身份信息。"
+    }
+  ]
+}

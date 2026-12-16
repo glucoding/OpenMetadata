@@ -333,6 +333,14 @@ const ColumnBulkOperationsPage = withPageSuspenseFallback(
   )
 );
 
+const MdmGradingPage = withPageSuspenseFallback(
+  React.lazy(() => import('../../pages/MdmGrading/MdmGradingPage'))
+);
+
+const MdmMasterDataPage = withPageSuspenseFallback(
+  React.lazy(() => import('../../pages/MdmMasterData/MdmMasterDataPage'))
+);
+
 const AuthenticatedAppRouter: FunctionComponent = () => {
   const { permissions } = usePermissionProvider();
   const { t } = useTranslation();
@@ -814,6 +822,22 @@ const AuthenticatedAppRouter: FunctionComponent = () => {
       <Route
         element={<ColumnBulkOperationsPage />}
         path={ROUTES.COLUMN_BULK_OPERATIONS}
+      />
+      <Route
+        element={
+          <AdminProtectedRoute>
+            <MdmGradingPage />
+          </AdminProtectedRoute>
+        }
+        path={ROUTES.MDM_GRADING}
+      />
+      <Route
+        element={
+          <AdminProtectedRoute>
+            <MdmMasterDataPage />
+          </AdminProtectedRoute>
+        }
+        path={ROUTES.MDM_MASTER_DATA}
       />
 
       <Route

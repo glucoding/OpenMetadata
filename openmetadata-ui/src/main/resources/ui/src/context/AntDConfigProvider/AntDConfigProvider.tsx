@@ -11,11 +11,15 @@
  *  limitations under the License.
  */
 import { ConfigProvider } from 'antd';
-import { FC, ReactNode, useEffect } from 'react';
+import { FC, ReactNode, useEffect, useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { DEFAULT_THEME } from '../../constants/Appearance.constants';
 import { useApplicationStore } from '../../hooks/useApplicationStore';
 import { generatePalette } from '../../styles/colorPallet';
+import {
+  getAntdLocale,
+  syncMomentLocale,
+} from '../../utils/i18next/antdLocale';
 
 const AntDConfigProvider: FC<{ children: ReactNode }> = ({ children }) => {
   const { i18n } = useTranslation();
@@ -88,7 +92,20 @@ const AntDConfigProvider: FC<{ children: ReactNode }> = ({ children }) => {
     },
   });
 
-  return <ConfigProvider direction={i18n.dir()}>{children}</ConfigProvider>;
+  useEffect(() => {
+    syncMomentLocale(i18n.language);
+  }, [i18n.language]);
+
+  const antdLocale = useMemo(
+    () => getAntdLocale(i18n.language),
+    [i18n.language]
+  );
+
+  return (
+    <ConfigProvider direction={i18n.dir()} locale={antdLocale}>
+      {children}
+    </ConfigProvider>
+  );
 };
 
 export default AntDConfigProvider;

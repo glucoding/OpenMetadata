@@ -425,7 +425,7 @@ objectStorage:
 migrationConfiguration:
   flywayPath: "./bootstrap/sql/migrations/flyway"
   nativePath: "./bootstrap/sql/migrations/native"
-  extensionPath: ""
+  extensionPath: ${MIGRATION_EXTENSION_PATH:-""}
 
 # Authorizer Configuration
 authorizerConfiguration:

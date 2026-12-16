@@ -1,0 +1,22 @@
+{
+  "name": "MdmDiscoveryApplication",
+  "displayName": "主数据与数据分级发现",
+  "description": "扫描已接入的业务数据库服务，按数据要素规则识别字段、给出数据分级建议并发现主数据表。结果只作为建议保存，经人工复核后才会回写数据分级、数据分类和主数据标签。",
+  "features": "按 (字段名, 字段注释) 归并复核项；分级矩阵确认前不回写分级标签；人工打过的标签不会被覆盖。",
+  "appType": "internal",
+  "appScreenshots": [],
+  "developer": "YNJT",
+  "developerUrl": "https://open-metadata.org",
+  "privacyPolicyUrl": "https://open-metadata.org",
+  "supportEmail": "support@open-metadata.org",
+  "scheduleType": "ScheduledOrManual",
+  "permission": "All",
+  "className": "org.openmetadata.service.apps.bundles.mdm.MdmDiscoveryApp",
+  "runtime": {
+    "enabled": true
+  },
+  "appConfiguration": {
+    "serviceFilter": ["wuliu_mysql", "gongyinglian_mysql", "oa"],
+    "dryRun": false
+  }
+}

@@ -1,0 +1,27 @@
+version: draft-0
+similarity_threshold: 0.8
+technical_contains: ["databasechangelog", "qrtz_", "act_hi_", "act_ru_", "flw_"]
+log_suffixes: ["_log", "_api"]
+config_contains: ["billtype", "dict", "_config"]
+config_suffixes: ["_type"]
+detail_suffixes: ["_detail", "_item", "_rel"]
+document_prefixes: ["purchase_", "sale_", "invoice_", "fund_", "fin_"]
+entity_prefixes: ["basic_", "bs_", "ts_"]
+audit_columns: ["audit_status", "approve_status"]
+audit_comments: ["审核状态", "审批状态"]
+overrides:
+  basic_company: entity
+fingerprints:
+  - theme: 客商
+    all:
+      - DE-ORG-NAME
+      - DE-CREDIT-CODE
+    any:
+      - DE-ADDRESS
+      - DE-BANK-ACCOUNT
+  - theme: 司机
+    all:
+      - DE-PERSON-NAME
+      - DE-ID-CARD
+      - DE-DRIVER-LICENSE
+    any: []

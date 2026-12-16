@@ -1,0 +1,28 @@
+# Local override: YNJT 2.0.0 MDM custom server image + local MySQL/ES.
+services:
+  mysql:
+    image: registry.cn-qingdao.aliyuncs.com/dataease/mysql:8.4.5
+    volumes:
+      - ./docker-volume/db-data:/var/lib/mysql
+      - ../mysql/mysql-script.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:9.3.0
+    environment:
+      - ingest.geoip.downloader.enabled=false
+  execute-migrate-all:
+    image: openmetadata/server:2.0.0-ynjt
+    environment:
+      MIGRATION_EXTENSION_PATH: ./bootstrap/sql/migrations/extension
+  openmetadata-server:
+    image: openmetadata/server:2.0.0-ynjt
+    environment:
+      MIGRATION_EXTENSION_PATH: ./bootstrap/sql/migrations/extension
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8586'"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+  ingestion:
+    image: docker.m.daocloud.io/openmetadata/ingestion:2.0.0
+    profiles: ["ingestion"]

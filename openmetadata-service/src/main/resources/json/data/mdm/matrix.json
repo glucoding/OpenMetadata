@@ -1,0 +1,24 @@
+{
+  "version": "draft-0",
+  "confirmed": false,
+  "order": [
+    "一般1",
+    "一般2",
+    "一般3",
+    "一般4",
+    "重要",
+    "核心"
+  ],
+  "sensitive_floor": "重要",
+  "combos": [
+    {
+      "id": "COMBO-REAL-NAME",
+      "elements": [
+        "DE-PERSON-NAME",
+        "DE-ID-CARD",
+        "DE-PHONE"
+      ],
+      "level": "核心"
+    }
+  ]
+}

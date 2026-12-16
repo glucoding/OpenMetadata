@@ -14,6 +14,7 @@
 import i18next, { InitOptions } from 'i18next';
 import { map, upperCase } from 'lodash';
 import enUS from '../../locale/languages/en-us.json';
+import zhCN from '../../locale/languages/zh-cn.json';
 import { SupportedLocales } from './LocalUtil.interface';
 
 export const languageSelectOptions = map(SupportedLocales, (value, key) => ({
@@ -26,12 +27,14 @@ export const getInitOptions = (): InitOptions => {
   return {
     supportedLngs: Object.values(SupportedLocales),
     resources: {
+      'zh-CN': { translation: zhCN },
       'en-US': { translation: enUS },
     },
-    fallbackLng: ['en-US'],
+    lng: 'zh-CN',
+    fallbackLng: ['zh-CN'],
     detection: {
-      order: ['querystring', 'cookie', 'navigator'],
-      caches: ['cookie'], // cache user language on
+      order: ['querystring'],
+      caches: [],
     },
     interpolation: {
       escapeValue: false,

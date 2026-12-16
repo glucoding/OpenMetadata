@@ -1,0 +1,12 @@
+{
+  "name": "MdmDiscoveryApplication",
+  "displayName": "主数据与数据分级发现",
+  "appConfiguration": {
+    "serviceFilter": ["wuliu_mysql", "gongyinglian_mysql", "oa"],
+    "dryRun": false
+  },
+  "appSchedule": {
+    "scheduleTimeline": "Custom",
+    "cronExpression": "0 2 * * 0"
+  }
+}

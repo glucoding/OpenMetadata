@@ -1,0 +1,21 @@
+FROM eclipse-temurin:17-jre
+
+USER root
+COPY temurin21-jre-linux-x64.tar.gz /tmp/jre.tgz
+COPY openmetadata-1.11.13.tar.gz /tmp/om.tgz
+COPY openmetadata-start.sh /openmetadata-start.sh
+
+RUN mkdir -p /opt/java21 /opt/openmetadata \
+    && tar -xzf /tmp/jre.tgz -C /opt/java21 --strip-components=1 \
+    && tar -xzf /tmp/om.tgz -C /opt/openmetadata --strip-components=1 \
+    && rm -f /tmp/jre.tgz /tmp/om.tgz \
+    && sed -i 's/\r$//' /openmetadata-start.sh \
+    && chmod +x /openmetadata-start.sh
+
+ENV JAVA_HOME=/opt/java21
+ENV PATH=/opt/java21/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+
+WORKDIR /opt/openmetadata
+EXPOSE 8585 8586
+ENTRYPOINT ["/bin/bash"]
+CMD ["/openmetadata-start.sh"]

@@ -212,6 +212,20 @@ export const SIDEBAR_LIST: Array<LeftSidebarItem> = [
         isBeta: true,
       },
       {
+        key: ROUTES.MDM_GRADING,
+        title: 'label.classification-grading',
+        redirect_url: ROUTES.MDM_GRADING,
+        icon: ClassificationIcon,
+        dataTestId: `app-bar-item-${SidebarItem.MDM_GRADING}`,
+      },
+      {
+        key: ROUTES.MDM_MASTER_DATA,
+        title: 'label.master-data-discovery',
+        redirect_url: ROUTES.MDM_MASTER_DATA,
+        icon: DomainsIcon,
+        dataTestId: `app-bar-item-${SidebarItem.MDM_MASTER_DATA}`,
+      },
+      {
         key: ROUTES.WORKFLOWS,
         title: 'label.workflow-plural',
         redirect_url: ROUTES.WORKFLOWS,

@@ -1,0 +1,52 @@
+# Build a 2.0.0 server image with YNJT MDM classes patched into openmetadata-service.
+# Stage 1 compiles only the overlay sources against the official image libs.
+FROM maven:3.9.9-eclipse-temurin-21 AS build
+WORKDIR /build
+
+# Official 2.0.0 libs for compilation classpath
+COPY --from=docker.m.daocloud.io/openmetadata/server:2.0.0 /opt/openmetadata/libs /opt/openmetadata/libs
+COPY --from=docker.m.daocloud.io/openmetadata/server:2.0.0 /opt/openmetadata/libs/openmetadata-service-2.0.0.jar /build/openmetadata-service-2.0.0.jar
+
+# Lombok ships inside the official server libs; reuse it for annotation processing.
+RUN cp /opt/openmetadata/libs/lombok-*.jar /build/lombok.jar
+
+# Overlay sources and resources
+COPY openmetadata-service/src/main/java/org/openmetadata/service/mdm /build/src/org/openmetadata/service/mdm
+COPY openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/MdmRepository.java /build/src/org/openmetadata/service/jdbi3/MdmRepository.java
+COPY openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/CollectionDAO.java /build/src/org/openmetadata/service/jdbi3/CollectionDAO.java
+COPY openmetadata-service/src/main/java/org/openmetadata/service/resources/mdm /build/src/org/openmetadata/service/resources/mdm
+COPY openmetadata-service/src/main/java/org/openmetadata/service/apps/bundles/mdm /build/src/org/openmetadata/service/apps/bundles/mdm
+COPY openmetadata-service/src/main/resources/json/data/mdm /build/resources/json/data/mdm
+COPY openmetadata-service/src/main/resources/json/data/app/MdmDiscoveryApplication.json /build/resources/json/data/app/MdmDiscoveryApplication.json
+COPY openmetadata-service/src/main/resources/json/data/appMarketPlaceDefinition/MdmDiscoveryApplication.json /build/resources/json/data/appMarketPlaceDefinition/MdmDiscoveryApplication.json
+COPY openmetadata-service/src/main/resources/json/data/tags/dataGradeTags.json /build/resources/json/data/tags/dataGradeTags.json
+COPY openmetadata-service/src/main/resources/json/data/tags/dataCategoryTags.json /build/resources/json/data/tags/dataCategoryTags.json
+COPY openmetadata-service/src/main/resources/json/data/tags/masterDataTags.json /build/resources/json/data/tags/masterDataTags.json
+COPY bootstrap/sql/migrations/extension /build/extension
+
+# Force rebuild of the compile layer when sources change.
+ARG CACHE_BUST=1
+RUN mkdir -p /build/classes \
+ && find /build/src -name '*.java' > /build/sources.list \
+ && javac \
+      -encoding UTF-8 \
+      -proc:full \
+      --class-path "/build/lombok.jar:/opt/openmetadata/libs/*" \
+      -processorpath /build/lombok.jar \
+      -d /build/classes \
+      @/build/sources.list \
+ && cp -r /build/resources/* /build/classes/ \
+ && cd /build/classes \
+ && jar uf /build/openmetadata-service-2.0.0.jar .
+
+# Final image
+FROM docker.m.daocloud.io/openmetadata/server:2.0.0
+USER root
+COPY --from=build /build/openmetadata-service-2.0.0.jar /opt/openmetadata/libs/openmetadata-service-2.0.0.jar
+COPY --from=build /build/extension /opt/openmetadata/bootstrap/sql/migrations/extension
+COPY conf/openmetadata.yaml /opt/openmetadata/conf/openmetadata.yaml
+RUN chown -R openmetadata:openmetadata /opt/openmetadata/libs/openmetadata-service-2.0.0.jar \
+      /opt/openmetadata/bootstrap/sql/migrations/extension \
+      /opt/openmetadata/conf/openmetadata.yaml
+USER openmetadata
+ENV MIGRATION_EXTENSION_PATH=./bootstrap/sql/migrations/extension

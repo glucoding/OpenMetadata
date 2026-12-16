@@ -136,6 +136,10 @@ class GlobalSettingsClassBase {
       name: t('label.workflow-plural'),
       url: `${GlobalSettingsMenuCategory.GOVERNANCE}/${GlobalSettingOptions.WORKFLOW_DEFINITIONS}`,
     },
+    [GlobalSettingOptions.MDM_RULES]: {
+      name: t('label.mdm-rules'),
+      url: `${GlobalSettingsMenuCategory.GOVERNANCE}/${GlobalSettingOptions.MDM_RULES}`,
+    },
   };
 
   protected updateSettingCategories(
@@ -945,6 +949,13 @@ class GlobalSettingsClassBase {
             description: t('message.intake-form-plural-description'),
             isProtected: Boolean(isAdminUser),
             key: `${GlobalSettingsMenuCategory.GOVERNANCE}.${GlobalSettingOptions.INTAKE_FORMS}`,
+            icon: GovernanceIcon,
+          },
+          {
+            label: t('label.mdm-rules'),
+            description: t('message.mdm-rules-settings-description'),
+            isProtected: Boolean(isAdminUser),
+            key: `${GlobalSettingsMenuCategory.GOVERNANCE}.${GlobalSettingOptions.MDM_RULES}`,
             icon: GovernanceIcon,
           },
           // TODO: Re-enable Task Forms once the feature is ready

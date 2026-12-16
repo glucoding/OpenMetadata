@@ -1,0 +1,31 @@
+{
+  "createClassification": {
+    "name": "主数据",
+    "displayName": "主数据",
+    "description": "主数据主题标签。表经人工确认属于某个主数据主题后回写，同一张表只能属于一个主题。",
+    "provider": "system",
+    "mutuallyExclusive": "true"
+  },
+  "createTags": [
+    {
+      "name": "个人",
+      "displayName": "个人",
+      "description": "个人主数据，例如员工、用户、联系人。"
+    },
+    {
+      "name": "客商",
+      "displayName": "客商",
+      "description": "客户和供应商主数据。"
+    },
+    {
+      "name": "车辆",
+      "displayName": "车辆",
+      "description": "车辆主数据。"
+    },
+    {
+      "name": "司机",
+      "displayName": "司机",
+      "description": "司机主数据。"
+    }
+  ]
+}

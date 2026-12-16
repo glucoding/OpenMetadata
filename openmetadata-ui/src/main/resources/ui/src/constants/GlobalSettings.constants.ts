@@ -103,6 +103,7 @@ export enum GlobalSettingOptions {
   INTAKE_FORMS = 'intake-forms',
   TASK_FORMS = 'task-forms',
   WORKFLOW_DEFINITIONS = 'workflow-definitions',
+  MDM_RULES = 'mdm-rules',
   LEARNING_RESOURCES = 'learning-resources',
   COLUMN = 'column',
 }

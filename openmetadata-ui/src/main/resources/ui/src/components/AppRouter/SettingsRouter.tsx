@@ -267,6 +267,10 @@ const IntakeFormsPage = withPageSuspenseFallback(
   React.lazy(() => import('../../pages/IntakeForms/IntakeFormsPage'))
 );
 
+const MdmRulesSettingsPage = withPageSuspenseFallback(
+  React.lazy(() => import('../../pages/MdmRulesSettings/MdmRulesSettingsPage'))
+);
+
 const ImportTeamsPage = withPageSuspenseFallback(
   React.lazy(
     () => import('../../pages/TeamsPage/ImportTeamsPage/ImportTeamsPage')
@@ -978,6 +982,17 @@ const SettingsRouter = () => {
         path={getSettingPathRelative(
           GlobalSettingsMenuCategory.GOVERNANCE,
           GlobalSettingOptions.INTAKE_FORMS
+        )}
+      />
+      <Route
+        element={
+          <AdminProtectedRoute>
+            <MdmRulesSettingsPage />
+          </AdminProtectedRoute>
+        }
+        path={getSettingPathRelative(
+          GlobalSettingsMenuCategory.GOVERNANCE,
+          GlobalSettingOptions.MDM_RULES
         )}
       />
       <Route
