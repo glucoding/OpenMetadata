@@ -11,7 +11,6 @@
  *  limitations under the License.
  */
 
-import { startCase } from 'lodash';
 import type { TitleLink } from '../components/common/TitleBreadcrumb/TitleBreadcrumb.interface';
 import type { SourceType } from '../components/SearchedData/SearchedData.interface';
 import { ROUTES } from '../constants/constants';
@@ -34,7 +33,7 @@ import type { SearchSourceAlias } from '../interface/search.interface';
 import { DataQualityPageTabs } from '../pages/DataQuality/DataQualityPage.interface';
 import { getDataInsightPathWithFqn } from './DataInsightPureUtils';
 import { getEntityLinkFromType } from './EntityLinkUtils';
-import { getEntityName } from './EntityNameUtils';
+import { getEntityName, getEntityTypeName } from './EntityNameUtils';
 import Fqn from './Fqn';
 import i18n from './i18next/LocalUtil';
 import {
@@ -175,7 +174,7 @@ export const getBreadcrumbForEventSubscription = (
   entitySourceType: SearchSourceAlias
 ) => [
   {
-    name: startCase(EntityType.ALERT),
+    name: getEntityTypeName(EntityType.ALERT),
     url:
       entity.alertType === AlertType.Observability
         ? ROUTES.OBSERVABILITY_ALERTS
@@ -194,7 +193,7 @@ export const getBreadcrumbForEventSubscription = (
 
 export const getBreadcrumbForBot = (entityName: string, fqn: string) => [
   {
-    name: startCase(EntityType.BOT),
+    name: getEntityTypeName(EntityType.BOT),
     url: getBotsPagePath(),
   },
   {

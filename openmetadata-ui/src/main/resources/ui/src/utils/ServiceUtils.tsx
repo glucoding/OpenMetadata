@@ -11,7 +11,6 @@
  *  limitations under the License.
  */
 
-import { startCase } from 'lodash';
 import type { ServiceTypes } from 'Models';
 import {
   ADMONITION_BLOCK_REGEX,
@@ -21,6 +20,7 @@ import {
 import { EntityType } from '../enums/entity.enum';
 import { SearchIndex } from '../enums/search.enum';
 import { ServiceCategory } from '../enums/service.enum';
+import { getServiceCategoryLabel } from '../constants/ServiceType.constant';
 import type { DashboardService } from '../generated/entity/services/dashboardService';
 import type { MessagingService } from '../generated/entity/services/messagingService';
 import type { MlmodelService } from '../generated/entity/services/mlmodelService';
@@ -179,7 +179,7 @@ export const getAddServiceEntityBreadcrumb = (
 ) => {
   return [
     {
-      label: startCase(serviceCategory),
+      label: getServiceCategoryLabel(serviceCategory),
       // Delegated so an embedded experience that owns the service listing can redirect this
       // crumb; the base implementation returns the same settings path.
       href: connectionsRouterClassBase.getSettingsServicesPath(serviceCategory),

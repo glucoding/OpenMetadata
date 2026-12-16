@@ -153,51 +153,64 @@ class AdvancedSearchClassBase {
       },
     },
   };
-  configOperators = {
-    ...this.baseConfig.operators,
-    like: {
-      ...this.baseConfig.operators.like,
-      elasticSearchQueryType: 'wildcard',
-    },
-    regexp: {
-      label: t('label.regular-expression'),
-      labelForFormat: t('label.regular-expression'),
-      elasticSearchQueryType: 'regexp',
-      valueSources: ['value'],
-      sqlOp: 'REGEXP',
-    },
-    multiselect_contains: {
-      ...this.baseConfig.operators.multiselect_contains,
-      sqlOp: 'IN',
-    },
-    multiselect_not_contains: {
-      ...this.baseConfig.operators.multiselect_not_contains,
-      sqlOp: 'NOT IN',
-    },
-    match_phrase: {
-      label: t('label.contain-plural'),
-      labelForFormat: t('label.contain-plural'),
-      reversedOp: 'not_match_phrase',
-      elasticSearchQueryType: 'match_phrase',
-      valueSources: ['value'],
-      cardinality: 1,
-      sqlOp: 'CONTAINS',
-    },
-    not_match_phrase: {
-      label: t('label.not-contain-plural'),
-      labelForFormat: t('label.not-contain-plural'),
-      reversedOp: 'match_phrase',
-      valueSources: ['value'],
-      cardinality: 1,
-      isNotOp: true,
-      sqlOp: 'NOT CONTAINS',
-    },
-  } as BasicConfig['operators'];
+  get configOperators() {
+    return {
+      ...this.baseConfig.operators,
+      like: {
+        ...this.baseConfig.operators.like,
+        label: t('label.contains'),
+        labelForFormat: t('label.contains'),
+        elasticSearchQueryType: 'wildcard',
+      },
+      not_like: {
+        ...this.baseConfig.operators.not_like,
+        label: t('label.not-contain-plural'),
+        labelForFormat: t('label.not-contain-plural'),
+      },
+      regexp: {
+        label: t('label.regular-expression'),
+        labelForFormat: t('label.regular-expression'),
+        elasticSearchQueryType: 'regexp',
+        valueSources: ['value'],
+        sqlOp: 'REGEXP',
+      },
+      multiselect_contains: {
+        ...this.baseConfig.operators.multiselect_contains,
+        label: t('label.contains'),
+        sqlOp: 'IN',
+      },
+      multiselect_not_contains: {
+        ...this.baseConfig.operators.multiselect_not_contains,
+        label: t('label.not-contain-plural'),
+        sqlOp: 'NOT IN',
+      },
+      match_phrase: {
+        label: t('label.contain-plural'),
+        labelForFormat: t('label.contain-plural'),
+        reversedOp: 'not_match_phrase',
+        elasticSearchQueryType: 'match_phrase',
+        valueSources: ['value'],
+        cardinality: 1,
+        sqlOp: 'CONTAINS',
+      },
+      not_match_phrase: {
+        label: t('label.not-contain-plural'),
+        labelForFormat: t('label.not-contain-plural'),
+        reversedOp: 'match_phrase',
+        valueSources: ['value'],
+        cardinality: 1,
+        isNotOp: true,
+        sqlOp: 'NOT CONTAINS',
+      },
+    } as BasicConfig['operators'];
+  }
 
-  mainWidgetProps = {
-    fullWidth: true,
-    valueLabel: t('label.criteria') + ':',
-  };
+  get mainWidgetProps() {
+    return {
+      fullWidth: true,
+      valueLabel: t('label.criteria') + ':',
+    };
+  }
 
   /**
    * Create an autocomplete function using elasctisearch's suggestion API

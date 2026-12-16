@@ -21,7 +21,7 @@ import classNames from 'classnames';
 import React from 'react';
 import { useTranslation } from 'react-i18next';
 import { ReactComponent as AddIcon } from '../../../assets/svg/ic_add.svg';
-import { NODE_TYPE_MAPPINGS } from '../../../constants/WorkflowBuilder.constants';
+import { NODE_TYPE_MAPPINGS, getWorkflowNodeLabel } from '../../../constants/WorkflowBuilder.constants';
 import { NodeSubType } from '../../../generated/governance/workflows/elements/nodeSubType';
 import { NodeType } from '../../../generated/governance/workflows/elements/nodeType';
 import { TaskItemProps } from '../../../interface/workflow-builder-components.interface';
@@ -114,7 +114,7 @@ const WorkflowSidebar = ({ isNodeDragEnabled }: WorkflowSidebarProps) => {
       icon: getNodeIcon(subType as NodeSubType, {
         style: { width: '16px', height: '16px' },
       }),
-      label: mapping.label,
+      label: getWorkflowNodeLabel(mapping.label),
       type: subType as NodeSubType,
     }));
 
@@ -127,7 +127,7 @@ const WorkflowSidebar = ({ isNodeDragEnabled }: WorkflowSidebarProps) => {
         style: { width: '16px', height: '16px' },
       }),
       isBeta: subType === NodeSubType.SinkTask,
-      label: mapping.label,
+      label: getWorkflowNodeLabel(mapping.label),
       type: subType as NodeSubType,
     }));
 
@@ -137,7 +137,7 @@ const WorkflowSidebar = ({ isNodeDragEnabled }: WorkflowSidebarProps) => {
       icon: getNodeIcon(subType as NodeSubType, {
         style: { width: '16px', height: '16px' },
       }),
-      label: mapping.label,
+      label: getWorkflowNodeLabel(mapping.label),
       type: subType as NodeSubType,
     }));
 

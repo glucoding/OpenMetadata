@@ -172,6 +172,18 @@ describe('ServiceDocPanel Component', () => {
       });
     });
 
+    it('should fetch localized markdown for zh-CN', async () => {
+      mockLanguage = 'zh-CN';
+
+      render(<ServiceDocPanel {...defaultProps} />);
+
+      await waitFor(() => {
+        expect(mockFetchMarkdownFile).toHaveBeenCalledWith(
+          'zh-CN/DatabaseService/mysql.md'
+        );
+      });
+    });
+
     it('should fetch workflow documentation when isWorkflow is true', async () => {
       render(
         <ServiceDocPanel
@@ -733,6 +745,41 @@ describe('ServiceDocPanel Component', () => {
           requirementsBlock?.compareDocumentPosition(fieldBlock as Node) &
             Node.DOCUMENT_POSITION_FOLLOWING
         ).toBeTruthy();
+      });
+    });
+
+    it('should extract the Chinese requirements heading in focused mode', async () => {
+      mockFetchMarkdownFile.mockResolvedValue(
+        [
+          '# Postgres',
+          '## 要求',
+          '授予元数据权限。',
+          '## 连接详情',
+          '$$section',
+          '### 数据库 $(id="database")',
+          '数据库说明。',
+          '$$',
+        ].join('\n')
+      );
+
+      const { container } = render(
+        <ServiceDocPanel
+          {...defaultProps}
+          focusedMode
+          activeField="root/database"
+        />
+      );
+
+      await waitFor(() => {
+        expect(
+          container.querySelector('.focused-service-docs-section')
+        ).toBeInTheDocument();
+        expect(mockProcessDocMarkdown).toHaveBeenCalledWith(
+          expect.stringContaining('授予元数据权限。')
+        );
+        expect(mockProcessDocMarkdown).toHaveBeenCalledWith(
+          expect.stringContaining('数据库说明。')
+        );
       });
     });
 

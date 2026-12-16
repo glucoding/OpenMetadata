@@ -13,7 +13,7 @@
 
 import { Checkbox, Col, Divider, Row, Select, Space, Typography } from 'antd';
 
-import { capitalize } from 'lodash';
+import i18next from 'i18next';
 import { useTranslation } from 'react-i18next';
 import { FilterPatternProps } from './filterPattern.interface';
 
@@ -35,9 +35,9 @@ const FilterPattern = ({
     <div data-testid="filter-pattern-container">
       <Row>
         <Col span={8}>
-          <label htmlFor={`root/${type}FilterPattern`}>{`${capitalize(
-            type
-          )} ${t('label.filter-pattern')}`}</label>
+          <label htmlFor={`root/${type}FilterPattern`}>{`${
+            i18next.exists(`label.${type}`) ? t(`label.${type}`) : type
+          } ${t('label.filter-pattern')}`}</label>
         </Col>
         <Col span={16}>
           <Checkbox

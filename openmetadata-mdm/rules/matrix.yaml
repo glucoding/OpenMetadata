@@ -1,0 +1,18 @@
+# 初值。GB/T 43697-2024 的定级表尚未按正式文本逐格录入，不能当作集团制度。
+version: draft-0
+confirmed: false
+order:
+  - 一般1
+  - 一般2
+  - 一般3
+  - 一般4
+  - 重要
+  - 核心
+sensitive_floor: 重要
+combos:
+  - id: COMBO-REAL-NAME
+    elements:
+      - DE-PERSON-NAME
+      - DE-ID-CARD
+      - DE-PHONE
+    level: 核心

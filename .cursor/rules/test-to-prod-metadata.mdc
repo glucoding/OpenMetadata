@@ -1,0 +1,39 @@
+---
+description: 交投云测试库与生产库共用同一套 OpenMetadata 服务，切换时只改连接
+alwaysApply: true
+---
+
+# 测试库过渡到生产库
+
+一个业务系统只建一个 OpenMetadata 服务。服务名是「系统 + 数据库类型」，不含 test/prod。测试库和生产库是同一条服务的两次连接，不是两套目录。
+
+全名是 `服务.数据库.schema.表`，里面没有主机。以后只改这一个服务的主机、端口、账号，再跑同一条元数据管道。描述、标签、Owner、术语表留在原对象上。不要另建 `*_test` / `*_prod` 服务，也不要因为换了主机就新建服务。
+
+## 已经建好的服务
+
+| 服务名 | 显示名 | 类型 | OpenMetadata 数据库名 | schema（必须与 MySQL 库名一致） |
+|---|---|---|---|---|
+| `wuliu_mysql` | 物流系统 | Mysql | `wuliu` | `ynjt_test_gateway`、`ynjt_test_master` |
+| `gongyinglian_mysql` | 供应链系统 | Mysql | `gongyinglian` | `basicdata_ynjt`、`ynjt_gdsdp`、`ynjt_sdpgcwz`、`ynjt_sdpwmsyb`、`ynjt_wms` |
+| `oa` | OA系统 | Postgres（原库是人大金仓 V8R6，平台没有金仓类型。测试库用 PostgreSQL 12 容器 `oa_testdb`） | `v7user` | `public` |
+
+供应链是 MySQL，服务名就是 `gongyinglian_mysql`。物流两个库名带 `test`。生产库名必须与上表 schema 一致，否则全名的 schema 段对不齐，会变成第二套目录。名字不一致时先停下来核对，不要静默改名或新建服务。
+
+物流和供应链现在共用测试容器 `ynjt_testdb`（网络 `openmetadata_net`）。采集用 `ynjt_testdb:3306`、用户 `om_scan`。`127.0.0.1:3307` 只给本机核对。不要把测试数据灌进 `openmetadata_mysql`。两个系统必须各自用 schema 包含规则，只扫自己的库。`markDeletedSchemas` 保持 false，多扫进来的 schema 以后删不掉。
+
+管道名是 `wuliu_mysql_metadata`、`gongyinglian_mysql_metadata`、`oa_metadata`。E签宝、章管家尚未建服务。
+
+OA 的导出是 MySQL 语法，库名 `v7user`（金仓里未加引号的 `V7USER` 会折叠成这个名字）。测试库在 `openmetadata_net` 的 `oa_testdb`，PostgreSQL 12，采集地址 `oa_testdb:5432`，账号 `om_scan`，只扫 schema `public`。已入库 2282 张表。3 个视图没有转换。部分行因为导出里的非法 UTF-8 字节没有插进去，表是齐的。切到真正的金仓前先核对 database 和 schema；如果不是 `v7user` 和 `public`，先说明全名会分裂，不要另建 `oa_kingbase` 或 `oa_mysql`。
+
+## 还在测试库上时
+
+只跑 Metadata。`markDeletedTables=true`，`overrideMetadata=false`，`markDeletedSchemas=false`，`markDeletedDatabases=false`。不要对测试数据开 Profiler、Sample Data、Usage、Data Quality。
+
+## 切到生产
+
+1. 先比对库名、schema 名、表名，尤其是物流两个带 `test` 的库名。
+2. 只改该服务的主机、端口、账号。服务名、`databaseName`、管道名不动。schema 包含规则只在生产库名确实不同时才改，并先说明全名会分裂。
+3. 第一次生产元数据采集把 `markDeletedTables` 临时设为 false。
+4. 核对 Activity Feed。
+5. 把 `markDeletedTables` 改回 true。
+6. 然后再开 Profiler、Usage、Data Quality。

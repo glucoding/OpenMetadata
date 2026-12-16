@@ -29,6 +29,7 @@ import { PipelineServiceType } from '../generated/entity/services/pipelineServic
 import { SearchServiceType } from '../generated/entity/services/searchService';
 import { Type as SecurityServiceType } from '../generated/entity/services/securityService';
 import { ServiceType } from '../generated/entity/services/serviceType';
+import { t } from '../utils/i18next/LocalUtil';
 
 export const OPEN_METADATA = 'OpenMetadata';
 export const JWT_CONFIG = 'openMetadataJWTClientConfig';
@@ -87,10 +88,22 @@ export const servicesDisplayName: Record<
   driveServices: { key: 'label.entity-service', entity: 'label.drive' },
 };
 
-export const SERVICE_CATEGORY_OPTIONS = map(ServiceCategory, (value) => ({
-  label: startCase(value),
-  value,
-}));
+export const getServiceCategoryLabel = (serviceCategory: string): string => {
+  const display = servicesDisplayName[serviceCategory];
+  if (display) {
+    return t('label.entity-service-plural', {
+      entity: t(display.entity),
+    });
+  }
+
+  return startCase(serviceCategory);
+};
+
+export const getServiceCategoryOptions = () =>
+  map(ServiceCategory, (value) => ({
+    label: getServiceCategoryLabel(value),
+    value,
+  }));
 
 // Sentinel for "no specific category chosen" on the add-service wizard's category-agnostic entry
 // points (the All Connections tab, the /settings/services landing page) — deliberately not a

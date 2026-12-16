@@ -25,6 +25,27 @@ import { ClientErrors, ErrorTypes } from '../enums/Axios.enum';
 import i18n from './i18next/LocalUtil';
 import { getErrorText } from './StringUtils';
 
+// 1.11.x maps unknown JAX-RS routes to 500 UnhandledServerException
+// wrapping Jersey's NotFoundException instead of returning HTTP 404.
+const UNHANDLED_MISSING_ROUTE_MARKER = 'HTTP 404 Not Found';
+
+export const isUnhandledMissingRouteError = (error: unknown): boolean => {
+  if (!error || typeof error !== 'object' || !('response' in error)) {
+    return false;
+  }
+
+  const axiosError = error as AxiosError<{ message?: string } | string>;
+  const data = axiosError.response?.data;
+  const message =
+    typeof data === 'string'
+      ? data
+      : typeof data?.message === 'string'
+      ? data.message
+      : '';
+
+  return message.includes(UNHANDLED_MISSING_ROUTE_MARKER);
+};
+
 export const getIconAndClassName = (type: AlertBarProps['type']) => {
   switch (type) {
     case 'info':
@@ -90,6 +111,10 @@ export const showErrorToast = (
   } else if (isString(error)) {
     errorMessage = error.toString();
   } else if ('config' in error && 'response' in error) {
+    if (isUnhandledMissingRouteError(error)) {
+      return;
+    }
+
     const method = error.config?.method?.toUpperCase();
     const fallback =
       fallbackText && fallbackText.length > 0

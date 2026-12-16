@@ -14,6 +14,7 @@
 import type { Node } from 'reactflow';
 import {
   CONNECTION_MODAL_RULES,
+  getWorkflowNodeLabel,
   NODE_TYPE_MAPPINGS,
 } from '../constants/WorkflowBuilder.constants';
 import { NodeSubType } from '../generated/governance/workflows/elements/nodeSubType';
@@ -41,7 +42,7 @@ export const getLabelFromSubType = (subType: NodeSubType): string => {
   const mapping =
     NODE_TYPE_MAPPINGS[subType as keyof typeof NODE_TYPE_MAPPINGS];
 
-  return mapping?.label || subType;
+  return mapping ? getWorkflowNodeLabel(mapping.label) : subType;
 };
 
 export const getDisplayLabelFromSubType = (
@@ -54,7 +55,9 @@ export const getDisplayLabelFromSubType = (
   const mapping =
     NODE_TYPE_MAPPINGS[subType as keyof typeof NODE_TYPE_MAPPINGS];
 
-  return mapping?.displayLabel || subType.toUpperCase() || 'TASK';
+  return mapping
+    ? getWorkflowNodeLabel(mapping.displayLabel)
+    : subType.toUpperCase() || 'TASK';
 };
 
 export const getTypeFromSubType = (subType: NodeSubType): NodeType => {

@@ -31,7 +31,7 @@ import {
   ALL_SERVICES_CATEGORY,
   BETA_SERVICES,
   excludedService,
-  SERVICE_CATEGORY_OPTIONS,
+  getServiceCategoryOptions,
   SERVICE_TYPE_WITH_DISPLAY_NAME,
 } from '../../../../../constants/Services.constant';
 import { ServiceCategoryParam } from '../../../../../constants/ServiceType.constant';
@@ -63,7 +63,7 @@ const SelectServiceType = ({
   const categorySelectItems: SelectItemType[] = useMemo(
     () => [
       { id: ALL_SERVICES_CATEGORY, label: t('label.all-services') },
-      ...SERVICE_CATEGORY_OPTIONS.map(({ label, value }) => ({
+      ...getServiceCategoryOptions().map(({ label, value }) => ({
         id: value,
         label,
       })),

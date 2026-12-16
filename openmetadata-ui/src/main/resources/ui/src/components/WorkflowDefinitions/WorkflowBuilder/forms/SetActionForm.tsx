@@ -18,7 +18,7 @@ import { useTranslation } from 'react-i18next';
 import { Node } from 'reactflow';
 import {
   FieldOptions,
-  FIELD_OPTIONS_DROPDOWN,
+  getFieldOptionsDropdown,
 } from '../../../../constants/WorkflowBuilder.constants';
 import { useWorkflowModeContext } from '../../../../contexts/WorkflowModeContext';
 import { EntityType } from '../../../../enums/entity.enum';
@@ -282,7 +282,7 @@ export const SetActionForm: React.FC<SetActionFormProps> = ({
               updateFormData('fieldName', String(e ?? ''));
               updateFormData('fieldValue', '');
             }}>
-            {FIELD_OPTIONS_DROPDOWN.map((opt) => (
+            {getFieldOptionsDropdown().map((opt) => (
               <Select.Item id={opt.value} key={opt.value} label={opt.label} />
             ))}
           </Select>

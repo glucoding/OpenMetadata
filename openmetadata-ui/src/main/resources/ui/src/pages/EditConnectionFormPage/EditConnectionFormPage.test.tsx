@@ -216,7 +216,7 @@ describe('EditConnectionFormPage component', () => {
     });
 
     expect(mockGetServiceByFQN).toHaveBeenCalled();
-    expect(screen.getByText('Database Services')).toBeInTheDocument();
+    expect(screen.getByText('label.entity-service-plural')).toBeInTheDocument();
     expect(
       screen.getByText('message.edit-service-entity-connection')
     ).toBeInTheDocument();

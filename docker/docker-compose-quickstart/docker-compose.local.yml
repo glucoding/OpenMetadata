@@ -1,0 +1,22 @@
+# Local override: use images already on this machine / built from GitHub tarball.
+# Docker Hub SNAPSHOT tags are unreachable from this network.
+services:
+  mysql:
+    image: registry.cn-qingdao.aliyuncs.com/dataease/mysql:8.4.5
+    volumes:
+      - ./docker-volume/db-data:/var/lib/mysql
+      - ../mysql/mysql-script.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+  elasticsearch:
+    image: docker.elastic.co/elasticsearch/elasticsearch:8.13.4
+  execute-migrate-all:
+    image: openmetadata/server:local-1.11.13
+  openmetadata-server:
+    image: openmetadata/server:local-1.11.13
+    healthcheck:
+      test: ["CMD-SHELL", "bash -c 'exec 3<>/dev/tcp/127.0.0.1/8586'"]
+      interval: 15s
+      timeout: 5s
+      retries: 40
+      start_period: 60s
+  ingestion:
+    profiles: ["ingestion"]

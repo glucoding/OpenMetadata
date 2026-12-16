@@ -11,13 +11,31 @@
  *  limitations under the License.
  */
 
+import { kebabCase } from 'lodash';
 import { StatusType } from '../components/common/StatusBadge/StatusBadge.interface';
 import { Event } from '../generated/api/governance/createWorkflowDefinition';
 import { NodeSubType } from '../generated/governance/workflows/elements/nodeSubType';
 import { NodeType } from '../generated/governance/workflows/elements/nodeType';
 import { Type } from '../generated/governance/workflows/workflowDefinition';
 import { WorkflowStatus } from '../generated/governance/workflows/workflowInstance';
+import i18next from 'i18next';
+import { t } from '../utils/i18next/LocalUtil';
 import { WORKFLOW_DATA_ASSETS_LIST } from '../utils/WorkflowsUtils';
+
+export const getWorkflowNodeLabel = (label: string): string => {
+  const kebab = kebabCase(label);
+  const workflowKey = `label.workflow-node-${kebab}`;
+
+  if (i18next.exists(workflowKey)) {
+    return t(workflowKey);
+  }
+
+  if (i18next.exists(`label.${kebab}`)) {
+    return t(`label.${kebab}`);
+  }
+
+  return label;
+};
 
 export enum ConditionValue {
   TRUE = 'TRUE',
@@ -119,21 +137,27 @@ export const ALL_DATA_ASSETS_OPTION_VALUE = '__ALL_DATA_ASSETS__';
 
 export const AVAILABLE_OPTIONS = {
   DATA_ASSETS: WORKFLOW_DATA_ASSETS_LIST,
-  TRIGGER_TYPES: [
-    { value: Type.PeriodicBatchEntity, label: 'Schedule' },
-    { value: Type.EventBasedEntity, label: 'Event' },
-  ],
+  get TRIGGER_TYPES() {
+    return [
+      { value: Type.PeriodicBatchEntity, label: t('label.schedule') },
+      { value: Type.EventBasedEntity, label: t('label.event') },
+    ];
+  },
   EVENT_TYPES: [Event.Created, Event.Updated],
-  CONDITION_VALUES: [
-    { value: ConditionValue.TRUE, label: 'True' },
-    { value: ConditionValue.FALSE, label: 'False' },
-  ],
-  APPROVAL_CONDITION_VALUES: [
-    { value: ConditionValue.APPROVE, label: 'Approve' },
-    { value: ConditionValue.REJECT, label: 'Reject' },
-  ],
+  get CONDITION_VALUES() {
+    return [
+      { value: ConditionValue.TRUE, label: t('label.true') },
+      { value: ConditionValue.FALSE, label: t('label.false') },
+    ];
+  },
+  get APPROVAL_CONDITION_VALUES() {
+    return [
+      { value: ConditionValue.APPROVE, label: t('label.approve') },
+      { value: ConditionValue.REJECT, label: t('label.reject') },
+    ];
+  },
   FIELD_NAMES: ['dataAssets', 'eventType', 'excludeFields'],
-} as const;
+};
 
 export enum FieldOptions {
   TAGS = 'tags',
@@ -146,14 +170,14 @@ export enum FieldOptions {
   CERTIFICATION = 'certification',
 }
 
-export const FIELD_OPTIONS_DROPDOWN = [
-  { label: 'Tags', value: FieldOptions.TAGS },
-  { label: 'Description', value: FieldOptions.DESCRIPTION },
-  { label: 'Display Name', value: FieldOptions.DISPLAY_NAME },
-  { label: 'Glossary Terms', value: FieldOptions.GLOSSARY_TERMS },
-  { label: 'Tier', value: FieldOptions.TIER },
-  { label: 'Status', value: FieldOptions.STATUS },
-  { label: 'Certification', value: FieldOptions.CERTIFICATION },
+export const getFieldOptionsDropdown = () => [
+  { label: t('label.tag-plural'), value: FieldOptions.TAGS },
+  { label: t('label.description'), value: FieldOptions.DESCRIPTION },
+  { label: t('label.display-name'), value: FieldOptions.DISPLAY_NAME },
+  { label: t('label.glossary-term-plural'), value: FieldOptions.GLOSSARY_TERMS },
+  { label: t('label.tier'), value: FieldOptions.TIER },
+  { label: t('label.status'), value: FieldOptions.STATUS },
+  { label: t('label.certification'), value: FieldOptions.CERTIFICATION },
 ];
 
 export const getStatusMapping = (

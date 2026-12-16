@@ -13,6 +13,7 @@
 
 import { ClientType } from '../generated/configuration/securityConfiguration';
 import i18next from '../utils/i18next/LocalUtil';
+import { localizeUiSchema } from '../utils/JSONSchemaI18nUtils';
 import {
   getAuthorityUrl,
   getCallbackUrl,
@@ -812,7 +813,7 @@ export const getSSOUISchema = (
     },
   };
 
-  return commonSchema;
+  return localizeUiSchema(commonSchema);
 };
 
 export const VALIDATION_STATUS = {

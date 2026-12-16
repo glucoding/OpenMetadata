@@ -18,10 +18,15 @@ import { Button } from 'antd';
 import classNames from 'classnames';
 import { LoadingState } from 'Models';
 import { forwardRef, useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { ServiceCategory } from '../../../enums/service.enum';
 import { ConfigData } from '../../../interface/service.interface';
 import { transformErrors } from '../../../utils/formPureUtils';
 import { formatFormDataForRender } from '../../../utils/JSONSchemaFormUtils';
+import {
+  localizeJsonSchema,
+  localizeUiSchema,
+} from '../../../utils/JSONSchemaI18nUtils';
 import { ArrayFieldTemplate } from '../Form/JSONSchema/JSONSchemaTemplate/ArrayFieldTemplate';
 import DescriptionFieldTemplate from '../Form/JSONSchema/JSONSchemaTemplate/DescriptionFieldTemplate';
 import { FieldErrorTemplate } from '../Form/JSONSchema/JSONSchemaTemplate/FieldErrorTemplate/FieldErrorTemplate';
@@ -73,6 +78,7 @@ const FormBuilder = forwardRef<Form, Props>(
     },
     ref
   ) => {
+    const { i18n } = useTranslation();
     const isReadOnlyForm = useMemo(() => {
       return !!props.readonly;
     }, [props.readonly]);
@@ -84,6 +90,15 @@ const FormBuilder = forwardRef<Form, Props>(
     useEffect(() => {
       setLocalFormData(formatFormDataForRender(formData ?? {}));
     }, [formData]);
+
+    const localizedSchema = useMemo(
+      () => localizeJsonSchema(schema),
+      [schema, i18n.language]
+    );
+    const localizedUiSchema = useMemo(
+      () => localizeUiSchema(uiSchema),
+      [uiSchema, i18n.language]
+    );
 
     const widgets = {
       PasswordWidget: PasswordWidget,
@@ -159,7 +174,7 @@ const FormBuilder = forwardRef<Form, Props>(
         formData={localFormData}
         idSeparator="/"
         ref={ref}
-        schema={schema}
+        schema={localizedSchema}
         showErrorList={false}
         templates={{
           ArrayFieldTemplate: ArrayFieldTemplate,
@@ -169,7 +184,7 @@ const FormBuilder = forwardRef<Form, Props>(
           ...templatesOverride,
         }}
         transformErrors={transformErrors}
-        uiSchema={uiSchema}
+        uiSchema={localizedUiSchema}
         widgets={widgets}
         onChange={handleFormChange}
         onFocus={onFocus}

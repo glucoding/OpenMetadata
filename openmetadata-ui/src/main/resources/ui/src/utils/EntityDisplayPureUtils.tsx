@@ -12,10 +12,11 @@
  */
 
 import classNames from 'classnames';
-import { capitalize, isUndefined } from 'lodash';
+import { isUndefined } from 'lodash';
 import type { CurrentState } from 'Models';
 import { lazy, Suspense, type ReactNode } from 'react';
 import { EntityType, FqnPart } from '../enums/entity.enum';
+import { getEntityTypeName } from './EntityNameUtils';
 import { getPartialNameFromFQN, getPartialNameFromTableFQN } from './FqnUtils';
 import { t, Transi18next } from './i18next/LocalUtil';
 
@@ -71,7 +72,7 @@ export const requiredField = (label: string, excludeSpace = false) => (
 export const getEntityMissingError = (entityType: string, fqn: string) => {
   return (
     <p>
-      {capitalize(entityType)} {t('label.instance-lowercase')}{' '}
+      {getEntityTypeName(entityType)} {t('label.instance-lowercase')}{' '}
       {t('label.for-lowercase')} <strong>{fqn}</strong>{' '}
       {t('label.not-found-lowercase')}
     </p>

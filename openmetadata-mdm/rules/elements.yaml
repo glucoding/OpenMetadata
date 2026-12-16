@@ -1,0 +1,123 @@
+# 数据元规则第一版。个人信息属性是初值，要由安全部门确认。
+version: draft-0
+elements:
+  - id: DE-ID-CARD
+    name: 身份证件号
+    comment_keywords: ["身份证", "身份证件", "证件号"]
+    name_patterns: ["id_?card", "idcard", "identity_no", "cert_no"]
+    name_exclusions: []
+    comment_exclusions: ["有效期", "反面", "正面", "签发机关", "发证"]
+    type_families: ["character"]
+    category: 身份鉴别信息
+    default_level: 重要
+    pii: sensitive
+    theme: 个人
+    role: identifier
+  - id: DE-PHONE
+    name: 手机或电话
+    comment_keywords: ["手机", "电话", "联系电话"]
+    name_patterns: ["(^|_)(mobile|phone|tel)(_|$)"]
+    name_exclusions: []
+    comment_exclusions: ["电话区号"]
+    type_families: ["character"]
+    category: 联系方式
+    default_level: 一般4
+    pii: personal
+    theme: 个人
+    role: attribute
+  - id: DE-BANK-ACCOUNT
+    name: 银行账号
+    comment_keywords: ["银行账号", "银行卡", "银行账户"]
+    name_patterns: ["bank_account", "bank_card"]
+    name_exclusions: []
+    comment_exclusions: ["登录账号", "账号类型"]
+    type_families: ["character"]
+    category: 金融账户
+    default_level: 重要
+    pii: sensitive
+    theme: 客商
+    role: attribute
+  - id: DE-CREDIT-CODE
+    name: 统一社会信用代码或税号
+    comment_keywords: ["统一社会信用代码", "税号", "纳税人识别号"]
+    name_patterns: ["credit_code", "tax_no", "taxpayer"]
+    name_exclusions: []
+    comment_exclusions: []
+    type_families: ["character"]
+    category: 组织标识
+    default_level: 一般3
+    pii: none
+    theme: 客商
+    role: identifier
+  - id: DE-PLATE
+    name: 车牌号
+    comment_keywords: ["车牌", "车牌号", "牌照号"]
+    name_patterns: ["plate"]
+    name_exclusions: ["template_id"]
+    comment_exclusions: ["牌照颜色", "牌照类型", "车牌颜色"]
+    type_families: ["character"]
+    category: 车辆标识
+    default_level: 一般3
+    pii: pending
+    theme: 车辆
+    role: identifier
+  - id: DE-TRACK
+    name: 经纬度或轨迹
+    comment_keywords: ["经度", "纬度", "经纬度", "轨迹"]
+    name_patterns: ["longitude", "latitude", "\\blng\\b", "\\blat\\b"]
+    name_exclusions: []
+    comment_exclusions: []
+    type_families: ["character", "numeric"]
+    category: 位置轨迹
+    default_level: 重要
+    pii: sensitive
+    theme: 车辆
+    role: attribute
+  - id: DE-DRIVER-LICENSE
+    name: 驾驶证、行驶证、从业资格
+    comment_keywords: ["驾驶证", "行驶证", "从业资格"]
+    name_patterns: ["driver_license", "driving_license", "qualification"]
+    name_exclusions: []
+    comment_exclusions: []
+    type_families: ["character"]
+    category: 资质证照
+    default_level: 一般4
+    pii: personal
+    theme: 司机
+    role: attribute
+  - id: DE-PERSON-NAME
+    name: 姓名
+    comment_keywords: ["姓名"]
+    name_patterns: ["person_name", "driver_name", "(^|_)real_name$"]
+    name_exclusions: []
+    comment_exclusions: ["公司名", "单位名称", "表名", "文件名"]
+    type_families: ["character"]
+    category: 个人身份
+    default_level: 一般3
+    pii: personal
+    theme: 个人
+    role: attribute
+  - id: DE-ORG-NAME
+    name: 企业名称
+    comment_keywords: ["企业名称", "公司名称", "客商名称", "单位名称"]
+    name_patterns: ["company_name", "org_name"]
+    name_exclusions: []
+    comment_exclusions: []
+    type_families: ["character"]
+    category: 组织身份
+    default_level: 一般2
+    pii: none
+    theme: 客商
+    role: attribute
+  - id: DE-ADDRESS
+    name: 地址
+    comment_keywords: ["地址", "住址"]
+    name_patterns: ["address"]
+    name_exclusions: []
+    comment_exclusions: ["邮箱地址", "网址", "公司网址", "登录地址"]
+    type_families: ["character"]
+    category: 联系方式
+    default_level: 一般2
+    pii: personal
+    theme: 客商
+    role: attribute

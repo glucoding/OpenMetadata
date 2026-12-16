@@ -10,7 +10,6 @@
  *  See the License for the specific language governing permissions and
  *  limitations under the License.
  */
-import { startCase } from 'lodash';
 import { EntityType } from '../enums/entity.enum';
 import { ServiceCategory } from '../enums/service.enum';
 import { getEntityBreadcrumbs } from './EntityBreadcrumbPureUtils';
@@ -64,7 +63,7 @@ describe('EntityBreadcrumbPureUtils unit tests', () => {
       expect(result).toEqual([
         {
           iconType: EntityType.DATABASE_SERVICE,
-          name: startCase(ServiceCategory.DATABASE_SERVICES),
+          name: 'label.entity-service-plural',
           url: mockSettingUrl,
         },
         {
@@ -96,7 +95,7 @@ describe('EntityBreadcrumbPureUtils unit tests', () => {
       expect(result).toEqual([
         {
           iconType: EntityType.DATABASE_SERVICE,
-          name: startCase(ServiceCategory.DATABASE_SERVICES),
+          name: 'label.entity-service-plural',
           url: mockSettingUrl,
         },
         {
@@ -125,7 +124,7 @@ describe('EntityBreadcrumbPureUtils unit tests', () => {
       expect(result).toEqual([
         {
           iconType: EntityType.DATABASE_SERVICE,
-          name: startCase(ServiceCategory.DATABASE_SERVICES),
+          name: 'label.entity-service-plural',
           url: mockSettingUrl,
         },
         {
@@ -164,7 +163,7 @@ describe('EntityBreadcrumbPureUtils unit tests', () => {
       expect(result).toEqual([
         {
           iconType: EntityType.DATABASE_SERVICE,
-          name: startCase(ServiceCategory.DATABASE_SERVICES),
+          name: 'label.entity-service-plural',
           url: mockSettingUrl,
         },
         {

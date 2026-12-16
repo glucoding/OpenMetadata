@@ -148,7 +148,7 @@ export const getPluralizeEntityName = (entityType?: string) => {
   );
 };
 
-export const EntityTypeName: Record<EntityType, string> = {
+export const getEntityTypeNameMap = (): Record<EntityType, string> => ({
   [EntityType.API_SERVICE]: t('label.api-service'),
   [EntityType.DATABASE_SERVICE]: t('label.database-service'),
   [EntityType.MESSAGING_SERVICE]: t('label.messaging-service'),
@@ -235,4 +235,14 @@ export const EntityTypeName: Record<EntityType, string> = {
   [EntityType.NOTIFICATION_TEMPLATE]: t('label.notification-template'),
   [EntityType.TABLE_COLUMN]: t('label.column'),
   [EntityType.KNOWLEDGE_CENTER]: t('label.context-center'),
+});
+
+export const getEntityTypeName = (entityType?: string): string => {
+  if (!entityType) {
+    return '';
+  }
+
+  return (
+    getEntityTypeNameMap()[entityType as EntityType] || startCase(entityType)
+  );
 };

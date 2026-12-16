@@ -12,6 +12,7 @@
  */
 import { Operation } from 'fast-json-patch';
 import { PagingResponse } from 'Models';
+import { isUnhandledMissingRouteError } from '../utils/ToastUtils';
 import APIClient from './index';
 
 const BASE_URL = '/announcements';
@@ -61,12 +62,25 @@ export const listAnnouncements = async (params?: ListAnnouncementsParams) => {
   return response.data;
 };
 
+const EMPTY_ANNOUNCEMENTS: PagingResponse<AnnouncementEntity[]> = {
+  data: [],
+  paging: { total: 0 },
+};
+
 export const getActiveAnnouncements = async (entityLink?: string) => {
-  return listAnnouncements({
-    entityLink,
-    active: true,
-    limit: 100,
-  });
+  try {
+    return await listAnnouncements({
+      entityLink,
+      active: true,
+      limit: 100,
+    });
+  } catch (error) {
+    if (isUnhandledMissingRouteError(error)) {
+      return EMPTY_ANNOUNCEMENTS;
+    }
+
+    throw error;
+  }
 };
 
 export const createAnnouncement = async (data: CreateAnnouncementRequest) => {

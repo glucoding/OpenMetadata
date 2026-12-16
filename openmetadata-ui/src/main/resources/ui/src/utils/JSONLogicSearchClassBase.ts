@@ -44,6 +44,7 @@ import { EntityStatus } from '../generated/entity/data/glossaryTerm';
 import { searchQuery } from '../rest/searchAPI';
 import { getTags } from '../rest/tagAPI';
 import advancedSearchClassBase from './AdvancedSearchClassBase';
+import i18next from 'i18next';
 import { t } from './i18next/LocalUtil';
 import { getFieldsByKeys } from './QueryBuilderPureUtils';
 import { renderJSONLogicQueryBuilderButtons } from './QueryBuilderUtils';
@@ -135,10 +136,12 @@ class JSONLogicSearchClassBase {
       },
     },
   };
-  configOperators: Config['operators'] = {
+  get configOperators(): Config['operators'] {
+    return {
     ...this.baseConfig.operators,
     like: {
       ...this.baseConfig.operators.like,
+      label: t('label.contains'),
       elasticSearchQueryType: 'wildcard',
     },
     regexp: {
@@ -202,9 +205,10 @@ class JSONLogicSearchClassBase {
       valueSources: ['value'],
       reversedOp: 'array_contains',
     },
-  };
+    };
+  }
 
-  private _mapFieldsCache?: Record<string, FieldOrGroup>;
+  private _mapFieldsCache?: { lang: string; fields: Record<string, FieldOrGroup> };
 
   defaultSelectOperators = [
     'select_equals',
@@ -216,11 +220,12 @@ class JSONLogicSearchClassBase {
   ];
 
   public get mapFields(): Record<string, FieldOrGroup> {
-    if (this._mapFieldsCache) {
-      return this._mapFieldsCache;
+    const lang = i18next.language;
+    if (this._mapFieldsCache?.lang === lang) {
+      return this._mapFieldsCache.fields;
     }
 
-    this._mapFieldsCache = {
+    const fields = {
       [EntityReferenceFields.SERVICE]: {
         label: t('label.service'),
         type: 'select',
@@ -242,7 +247,7 @@ class JSONLogicSearchClassBase {
         defaultField: EntityFields.FULLY_QUALIFIED_NAME,
         subfields: {
           [EntityFields.FULLY_QUALIFIED_NAME]: {
-            label: 'Owners',
+            label: t('label.owner-plural'),
             type: 'select',
             mainWidgetProps: this.mainWidgetProps,
             operators: this.defaultSelectOperators,
@@ -591,7 +596,9 @@ class JSONLogicSearchClassBase {
       },
     };
 
-    return this._mapFieldsCache;
+    this._mapFieldsCache = { lang, fields };
+
+    return fields;
   }
 
   public getMapFields = () => {
@@ -630,10 +637,12 @@ class JSONLogicSearchClassBase {
     };
   };
 
-  mainWidgetProps = {
-    fullWidth: true,
-    valueLabel: t('label.criteria') + ':',
-  };
+  get mainWidgetProps() {
+    return {
+      fullWidth: true,
+      valueLabel: t('label.criteria') + ':',
+    };
+  }
 
   public autoCompleteTier: SelectFieldSettings['asyncFetch'] = async (
     searchOrValues: string | (string | number)[] | null

@@ -11,7 +11,7 @@
  *  limitations under the License.
  */
 
-import { isEmpty, isUndefined, startCase, uniq } from 'lodash';
+import { kebabCase, isEmpty, isUndefined, uniq } from 'lodash';
 import type { ServicesUpdateRequest } from 'Models';
 import {
   GlobalSettingOptions,
@@ -23,6 +23,7 @@ import {
 } from '../constants/Ingestions.constant';
 import { SERVICE_FILTER_PATTERN_FIELDS } from '../constants/ServiceConnection.constants';
 import { SERVICE_INGESTION_PIPELINE_TYPES } from '../constants/Services.constant';
+import { getServiceCategoryLabel } from '../constants/ServiceType.constant';
 import { ELASTIC_SEARCH_RE_INDEX_PAGE_TABS } from '../enums/ElasticSearch.enum';
 import { EntityTabs } from '../enums/entity.enum';
 import { ServiceAgentSubTabs, ServiceCategory } from '../enums/service.enum';
@@ -48,6 +49,29 @@ import {
 import { getFilteredSchema } from './ServiceConnectionUtils';
 import { getReadableCountString } from './ServicePureUtils';
 import serviceUtilClassBase from './ServiceUtilClassBase';
+
+export const getPipelineTypeLabel = (pipelineType: string) => {
+  const localizationKey =
+    PIPELINE_TYPE_LOCALIZATION[
+      pipelineType as keyof typeof PIPELINE_TYPE_LOCALIZATION
+    ];
+
+  if (localizationKey) {
+    return i18n.t(`label.${localizationKey}`);
+  }
+
+  const kebab = kebabCase(pipelineType);
+
+  return i18n.exists(`label.${kebab}`)
+    ? i18n.t(`label.${kebab}`)
+    : pipelineType;
+};
+
+export const getPipelineStateLabel = (status: string) => {
+  const kebab = kebabCase(status);
+
+  return i18n.exists(`label.${kebab}`) ? i18n.t(`label.${kebab}`) : status;
+};
 
 export const getIngestionHeadingName = (
   ingestionType: string,
@@ -101,7 +125,7 @@ export const getBreadCrumbsArray = (
 
   if (isSettingsPipeline) {
     breadCrumbsArray.push({
-      name: startCase(ingestionType),
+      name: getPipelineTypeLabel(ingestionType),
       url: getSettingsPathFromPipelineType(ingestionType),
       activeTitle: true,
     });
@@ -109,7 +133,7 @@ export const getBreadCrumbsArray = (
     breadCrumbsArray.push(
       ...[
         {
-          name: startCase(serviceCategory),
+          name: getServiceCategoryLabel(serviceCategory),
           url: connectionsRouterClassBase.getSettingsServicesPath(
             serviceCategory
           ),
@@ -285,12 +309,12 @@ export const getDefaultFilterPropertyValues = ({
 
 export const getTypeAndStatusMenuItems = () => {
   const typeMenuItems = SERVICE_INGESTION_PIPELINE_TYPES.map((type) => ({
-    label: startCase(type),
+    label: getPipelineTypeLabel(type),
     key: type,
     ['data-testid']: `type-menu-item-${type}`,
   }));
   const statusMenuItems = Object.values(PipelineState).map((status) => ({
-    label: startCase(status),
+    label: getPipelineStateLabel(status),
     key: status,
     ['data-testid']: `status-menu-item-${status}`,
   }));

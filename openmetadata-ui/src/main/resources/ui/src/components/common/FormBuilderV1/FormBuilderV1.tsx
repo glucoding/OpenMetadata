@@ -18,6 +18,10 @@ import { forwardRef, useEffect, useMemo, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { transformErrors } from '../../../utils/formPureUtils';
 import { formatFormDataForRender } from '../../../utils/JSONSchemaFormUtils';
+import {
+  localizeJsonSchema,
+  localizeUiSchema,
+} from '../../../utils/JSONSchemaI18nUtils';
 import CoreArrayField from './fields/CoreArrayField';
 import CoreBooleanField from './fields/CoreBooleanField';
 import CoreOneOfField from './fields/CoreOneOfField';
@@ -74,10 +78,19 @@ const FormBuilderV1 = forwardRef<Form, FormBuilderV1Props>(
     },
     ref
   ) => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const [localFormData, setLocalFormData] = useState(
       formatFormDataForRender((formData ?? {}) as Record<string, unknown>)
+    );
+
+    const localizedSchema = useMemo(
+      () => localizeJsonSchema(schema),
+      [schema, i18n.language]
+    );
+    const localizedUiSchema = useMemo(
+      () => localizeUiSchema(uiSchema),
+      [uiSchema, i18n.language]
     );
 
     useEffect(() => {
@@ -139,11 +152,11 @@ const FormBuilderV1 = forwardRef<Form, FormBuilderV1Props>(
         formData={localFormData}
         idSeparator="/"
         ref={ref}
-        schema={schema}
+        schema={localizedSchema}
         showErrorList={false}
         templates={mergedTemplates}
         transformErrors={transformErrors}
-        uiSchema={uiSchema}
+        uiSchema={localizedUiSchema}
         validator={validator}
         widgets={mergedWidgets}
         onChange={handleFormChange}

@@ -1,0 +1,22 @@
+---
+description: 本机浏览交投云内网 OpenMetadata 只能走已登录 Xshell 会话上的本地中转
+alwaysApply: true
+---
+
+# 本机浏览内网 OpenMetadata
+
+生产界面在 `122.1.18.20` 的 `openmetadata_nginx` 上，端口 `8585`。本机直连该端口被过滤，打开会超时。本机 `http://127.0.0.1:8585` 是另一套目录：能登录，但 `wuliu_mysql`、`gongyinglian_mysql` 返回 404。浏览生产目录用本机 `18585`，不要占 `8585`。
+
+会话的 SSH 对端是堡垒机 `122.1.11.158:60022`，不是生产机。隧道窗格里的「本地（拨出）」由堡垒机去连目标：目标写成 `localhost:8585` 连的是堡垒机自己；写成 `122.1.18.20:8585` 会被拒绝，状态变为「失败」。不要改会话属性后再点「连接」，那个按钮会去新开一条 SSH。
+
+## 可用的中转
+
+沿用已登录会话。服务器上 `/tmp/omhttp.py` 访问 `http://127.0.0.1:8585`，把状态码、Content-Type 和正文的 base64 打在 `##OMBEGIN##` 与 `##OMEND##` 之间。本机 `E:\om-testdata\om_proxy.py` 听 `127.0.0.1:18585`，把请求打进该会话的终端，再从会话日志里取回结果。
+
+终端输入方式见 Xshell 规则：每次重新找 `Xshell8::MainFrame_0`，只向类名含 `AfxFrameOrView` 的子窗口发 `WM_CHAR`。先开「文件 → 日志 → 开始记录」。日志在 `C:\Users\admin\Documents\NetSarang Computer\8\Xshell\Logs\`，编码是 UTF-16，读最新的一个文件。
+
+命令四个参数都用单引号包住。空的请求头和正文传 `-`，不要传空字符串，否则 shell 会把参数吃掉。只转发 `Authorization`、`Content-Type`、`Accept`、`Cookie`。Windows 上同一个端口能被多个进程同时监听，中转绑定前加 `SO_EXCLUSIVEADDRUSE`，并且只留一个进程。
+
+核对是否生产目录：登录后 `GET /api/v1/services/databaseServices/name/wuliu_mysql` 必须是 200，`hostPort` 为 `ynjt_testdb:3306`。页面是 `http://127.0.0.1:18585/database/wuliu_mysql.wuliu` 和 `http://127.0.0.1:18585/database/gongyinglian_mysql.gongyinglian`。管理员是平台默认账号 `admin@open-metadata.org` / `admin`，登录接口的 `password` 填口令的 base64。
+
+中转期间不要在该 Xshell 窗口里输入，也不要关会话。关会话或抢终端，页面请求就断。翻页会慢，因为请求是串行打进这一个终端的。

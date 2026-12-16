@@ -63,7 +63,7 @@ import { ExtraDatabaseSchemaDropdownOptions } from './DatabaseSchemaDropdownOpti
 import { ExtraDatabaseServiceDropdownOptions } from './DatabaseServiceUtils';
 import { getEntityByFqnUtil } from './EntityByFqnUtils';
 import { getEntityDetailComponent as getLazyEntityDetailComponent } from './EntityDetailComponentUtils';
-import { EntityTypeName } from './EntityNameUtils';
+import { getEntityTypeNameMap } from './EntityNameUtils';
 import {
   FormattedAPIServiceType,
   FormattedDashboardServiceType,
@@ -722,7 +722,7 @@ class EntityUtilClassBase {
   }
 
   public getEntityTypeLookupMap(): Map<string, string> {
-    return this.createNormalizedLookupMap(EntityTypeName);
+    return this.createNormalizedLookupMap(getEntityTypeNameMap());
   }
 
   public getFormattedEntityType(entityType: string): string {

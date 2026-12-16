@@ -260,8 +260,16 @@ const isUsableMarkdown = (content: string) => {
   );
 };
 
+const REQUIREMENTS_HEADING_RE = /^## (?:Requirements|要求)(?:\s|$)/m;
+const REQUIREMENTS_HEADING_STRIP_RE = /^## (?:Requirements|要求)\s*/m;
+const LINEAGE_SECTION_HEADINGS = [
+  'Usage & Lineage',
+  'Usage and Lineage',
+  '使用情况与血缘',
+];
+
 const extractRequirementsMarkdown = (content: string): string => {
-  const startIndex = content.search(/^## Requirements\b/m);
+  const startIndex = content.search(REQUIREMENTS_HEADING_RE);
   if (startIndex < 0) {
     return '';
   }
@@ -292,7 +300,7 @@ const extractFocusedRequirementsMarkdown = (
 ): string => {
   const requirementsMarkdown = extractRequirementsMarkdown(content);
   const body = stripRequirementMarkdownScaffold(
-    requirementsMarkdown.replace(/^## Requirements\s*/m, '')
+    requirementsMarkdown.replace(REQUIREMENTS_HEADING_STRIP_RE, '')
   );
 
   if (!body) {
@@ -310,8 +318,10 @@ const extractFocusedRequirementsMarkdown = (
       : body;
 
   return markdownWithMetadataHeading
-    .replace(/^### Usage & Lineage\b/gm, `### ${labels.lineage}`)
+    .replace(/^### Usage(?: &| and) Lineage\b/gm, `### ${labels.lineage}`)
+    .replace(/^### 使用情况与血缘(?:\s|$)/gm, `### ${labels.lineage}`)
     .replace(/^### Profiler & Data Quality\b/gm, `### ${labels.profiler}`)
+    .replace(/^### 数据剖析与数据质量(?:\s|$)/gm, `### ${labels.profiler}`)
     .replace(/^### Auto Classification\b/gm, `### ${labels.autoClassification}`)
     .trim();
 };
@@ -323,7 +333,7 @@ const extractHeadingSection = (
 ): string => {
   const escapedHeading = heading.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const startIndex = content.search(
-    new RegExp(`^#{${level}}\\s+${escapedHeading}\\b`, 'm')
+    new RegExp(`^#{${level}}\\s+${escapedHeading}(?=\\s|$)`, 'm')
   );
 
   if (startIndex < 0) {
@@ -384,7 +394,14 @@ const getFieldMarkdown = (
   }
 
   if (LINEAGE_FIELDS.has(fieldName)) {
-    return extractHeadingSection(markdownContent, 'Usage & Lineage', 3);
+    for (const heading of LINEAGE_SECTION_HEADINGS) {
+      const section = extractHeadingSection(markdownContent, heading, 3);
+      if (section) {
+        return section;
+      }
+    }
+
+    return '';
   }
 
   return stripMarkdownScaffold(
@@ -566,7 +583,7 @@ const ServiceDocPanel: FC<ServiceDocPanelProp> = ({
       let fallbackFilePath = `${SupportedLocales.English}/${supportedServiceType}/${serviceName}.md`;
 
       if (isWorkflow && workflowType) {
-        filePath = `${i18n.language}/${supportedServiceType}/workflows/${workflowType}.md`;
+        filePath = `${language}/${supportedServiceType}/workflows/${workflowType}.md`;
         fallbackFilePath = `${SupportedLocales.English}/${supportedServiceType}/workflows/${workflowType}.md`;
       }
 
@@ -605,7 +622,7 @@ const ServiceDocPanel: FC<ServiceDocPanelProp> = ({
 
   useEffect(() => {
     fetchRequirement();
-  }, [serviceName, serviceType]);
+  }, [serviceName, serviceType, i18n.language, isWorkflow, workflowType]);
 
   const activeFieldName = useMemo(
     () =>
